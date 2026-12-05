@@ -1,16 +1,16 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-      unordered_map<string, vector<string>> mp;
-        for (string s : strs) {
-            string t = s; 
-            sort(t.begin(), t.end());
-            mp[t].push_back(s);
-        }
-        vector<vector<string>> anagrams;
-        for (auto p : mp) { 
-            anagrams.push_back(p.second);
-        }
-        return anagrams;   
+        unordered_map<string,vector<string>>mp;
+        vector<vector<string>> ans;
+      for (int i=0;i<strs.size();i++){
+       string key=strs[i];
+        sort(key.begin(),key.end());
+        mp[key].push_back(strs[i]);
+      }
+      for(auto it:mp){
+        ans.push_back(it.second);
+      } 
+      return ans; 
     }
 };
